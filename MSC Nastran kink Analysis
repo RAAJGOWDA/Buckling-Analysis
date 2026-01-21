@@ -1,0 +1,28 @@
+SOL 105
+CEND
+ECHO=NONE
+  DISPLACEMENT = ALL
+  STRESS=ALL
+  SPCFORCES=ALL
+SUBCASE       1
+  SUBTITLE  = 1g_down_-ve_z_dir
+  SPC =        100
+  LOAD =       200
+SUBCASE       2
+  SUBTITLE  = Buckling
+  SPC =        100
+  METHOD=500
+BEGIN BULK
+PARAM,AUTOSPC,NO      
+PARAM,MAXRATIO,1.0+8   
+PARAM,POST,-1  
+PARAM, GRDPNT, 0
+$
+include 'include\enter your file name here.bdf'
+$
+EIGRL,500,,,25 {In which First 0-25 modes of the system will be captured}
+SPCADD,100,1
+LOAD,200,1.0,1.0,11
+GRAV,11,0,9810.0, 0.0, 0.0, -1.0
+$
+ENDDATA
